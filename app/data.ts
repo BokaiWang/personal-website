@@ -12,7 +12,8 @@ interface Experience {
   jobTitle: string;
   location: string;
   company: string;
-  description: string;
+  description: string | string[];
+  link?: { label: string; href: string };
   icon: ReactNode;
   mainSkills?: string[];
 }
@@ -22,18 +23,24 @@ export const experienceData: Experience[] = [
     jobTitle: "Frontend Developer",
     location: "Toronto, ON",
     company: "Springdel",
-    description:
-      "Springdel provides mobile devices management solution for users to manage their mobile devices. I worked as a frontend developer, creating UI based on mockups using ReactJS, ReduxJS, JavaScript, and TypeScript. I am open to full-time and freelance opportunities.",
+    description: [
+      "Partnered with QA to diagnose and fix a critical issue affecting about half of Springdel’s customers.",
+      "Built and maintained responsive device management interfaces using React, TypeScript, and Redux.",
+      "Integrated REST APIs and optimized how the frontend fetched data.",
+    ],
     icon: React.createElement(MdWork),
-    mainSkills: ["ReactJS", "ReduxJS", "JavaScript", "TypeScript"],
+    mainSkills: ["React", "TypeScript", "Redux", "JavaScript"],
   },
   {
     duration: "Sept, 2021 -> Feb, 2022",
     jobTitle: "Web Developer",
-    location: "Missisauga, ON",
+    location: "Mississauga, ON",
     company: "Liohan",
-    description:
-      "LIOHAN provides a lot of incredible and entertaining activities that parents and children can bond over. I worked as a web developer using Bubble.io to create the web app. I started as an intern and then transitioned to a contractor.",
+    description: [
+      "Built a Bubble.io app for family activities and continued developing it after transitioning from intern to contractor.",
+      "Added filters and fuzzy search to help users find activities, plus commenting so they could discuss them.",
+      "Converted the site into a progressive web app for an app-like experience on mobile.",
+    ],
     icon: React.createElement(MdWork),
     mainSkills: ["Bubble.io"],
   },
@@ -42,26 +49,30 @@ export const experienceData: Experience[] = [
     jobTitle: "Developer Intern",
     location: "Toronto, ON",
     company: "Tenatch",
-    description: `TENATCH is a retail solutions startup based in Toronto, aiming to solve the affordability crisis of small businesses. This was my first coding job, and I worked alone to maintain and add features to a program called COBWEB using Java and Swing. If you are curious, feel free to check it out at <a href='https://www.cobweb.ca/about' target="_blank">https://www.cobweb.ca/about</a>`,
+    description: [
+      "Maintained and extended COBWEB, a Java and Swing desktop app for agent-based simulations.",
+      "Gave users more control over simulations by adding predator behavior settings, disease controls, and vaccination scenarios.",
+    ],
+    link: { label: "About COBWEB", href: "https://www.cobweb.ca/about" },
     icon: React.createElement(MdWork),
     mainSkills: ["Java", "Swing"],
   },
   {
     duration: "Sept, 2020 -> Dec, 2021",
-    jobTitle: "Student",
+    jobTitle: "Mobile Application Development",
     location: "Toronto, ON",
-    company: "Cambrian College",
+    company: "Cambrian at Hanson College",
     description:
-      "I graduated after a year and a half of studying. I was one of the few students who were able to land an internship job.",
+      "Studied iOS development with Swift, Android development with Java, and cross-platform mobile web development.",
     icon: React.createElement(RiGraduationCapFill),
   },
   {
     duration: "Jul, 2013 -> Jan, 2016",
-    jobTitle: "M.S.",
+    jobTitle: "M.S. in Biochemistry",
     location: "Taipei, Taiwan",
     company: "National Taiwan University",
     description:
-      "In my pursuit of a biochemistry degree, I researched metabolic syndrome, focusing on bitter melon extract's role in alleviating obesity.",
+      "Researched metabolic syndrome, focusing on the potential effects of bitter melon extract on obesity.",
     icon: React.createElement(RiGraduationCapFill),
   },
 ];

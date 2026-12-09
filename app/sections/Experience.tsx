@@ -6,7 +6,6 @@ import {
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import parse from "html-react-parser";
 import SectionHeader from "../_components/SectionHeader";
 import { experienceData } from "../data";
 import SkillBadge from "../_components/SkillBadge";
@@ -27,6 +26,7 @@ const Experience = () => {
               jobTitle,
               location,
               description,
+              link,
               company,
               icon: Icon,
               mainSkills,
@@ -62,7 +62,25 @@ const Experience = () => {
                   {jobTitle} @{company}
                 </h3>
                 <p className="!font-normal !mt-0">{location}</p>
-                <p className="!font-normal !mt-0">{parse(description)}</p>
+                {Array.isArray(description) ? (
+                  <ul className="mt-2 list-disc space-y-1 pl-5">
+                    {description.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="!font-normal !mt-0">{description}</p>
+                )}
+                {link && (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block underline underline-offset-2"
+                  >
+                    {link.label}
+                  </a>
+                )}
               </VerticalTimelineElement>
             </Fragment>
           )
