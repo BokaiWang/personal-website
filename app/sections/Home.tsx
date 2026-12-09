@@ -1,50 +1,55 @@
-"use client";
 import React from "react";
-import {
-  FaSquareGithub,
-  FaLinkedin,
-  FaReact,
-  FaHtml5,
-  FaCss3,
-} from "react-icons/fa6";
+import { FaSquareGithub, FaLinkedin, FaReact } from "react-icons/fa6";
 import { HiDownload } from "react-icons/hi";
+import { SiNestjs, SiPostgresql, SiTypescript } from "react-icons/si";
 import { TbBrandNextjs } from "react-icons/tb";
-import { TypeAnimation } from "react-type-animation";
+
+const techStack = [
+  { name: "React", Icon: FaReact },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "Next.js", Icon: TbBrandNextjs },
+  { name: "NestJS", Icon: SiNestjs },
+  { name: "PostgreSQL", Icon: SiPostgresql },
+];
 
 const Home = () => {
   return (
-    <section id="home" className="mx-auto w-full sm:w-3/5">
+    <section
+      id="home"
+      className="mx-auto w-full px-4 pt-8 sm:w-3/5 sm:px-0 sm:pt-12"
+    >
       <article className="flex flex-col gap-3">
-        <h1 className="text-6xl">Hey there,</h1>
-        <p className="text-5xl">
-          {`I'm `}
-          <TypeAnimation
-            sequence={["a Web Developer", 500, "Bo-Kai Wang", 500]}
-            cursor={true}
-            repeat={Infinity}
-          />
+        <p className="text-lg font-medium">Kai Wang</p>
+        <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
+          Full-Stack Developer
+        </h1>
+        <p className="max-w-prose text-base leading-relaxed sm:text-xl">
+          I spent over four years building React and TypeScript interfaces for
+          Springdel&apos;s device management platform. I also built a Japanese
+          vocabulary app end to end, from the study interface to the NestJS API
+          and PostgreSQL database.
         </p>
-        <p className="text-3xl leading-loose">
-          {`I'm a frontend developer specializing in React and fueled by a passion
-          for turning lines of code into captivating user experiences. I enjoy
-          building websites and web apps.`}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p id="hero-tech-stack" className="text-xl">
+            Tech Stack:
+          </p>
+          <ul
+            aria-labelledby="hero-tech-stack"
+            role="list"
+            className="flex flex-wrap gap-x-4 gap-y-2"
+          >
+            {techStack.map(({ name, Icon }) => (
+              <li
+                key={name}
+                className="flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <Icon aria-hidden="true" className="h-5 w-5" />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="flex gap-6 flex-wrap">
-          <div className="flex items-center justify-start gap-3">
-            <p className="text-xl whitespace-nowrap">Tech Stack:</p>
-            <div title="React.js">
-              <FaReact className="w-7 h-7" />
-            </div>
-            <div title="Next.js">
-              <TbBrandNextjs className="w-7 h-7" />
-            </div>
-            <div title="HTML">
-              <FaHtml5 className="w-7 h-7" />
-            </div>
-            <div title="CSS">
-              <FaCss3 className="w-7 h-7" />
-            </div>
-          </div>
           <div className="flex items-center justify-start gap-3">
             <p className="text-xl whitespace-nowrap">Social Media:</p>
             <a
