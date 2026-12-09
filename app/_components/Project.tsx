@@ -51,7 +51,7 @@ const Project: FC<Props> = ({
       <div className="flex-1">
         <Image
           src={image}
-          alt="website"
+          alt={`${title} project preview`}
           className="group-odd:rounded-e-lg group-even:rounded-s-lg h-full object-fill"
         />
       </div>

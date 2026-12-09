@@ -1,7 +1,7 @@
 import GameHub from "@/public/gameHub.png";
 import IssueTracker from "@/public/issueTracker.png";
 import Proshop from "@/public/proshop.png";
-import Flashcard from "@/public/flashcard.png";
+import KotobaDeck from "@/public/kotobaDeck.png";
 import { StaticImageData } from "next/image";
 import React, { ReactNode } from "react";
 import { MdWork } from "react-icons/md";
@@ -18,12 +18,12 @@ interface Experience {
 }
 export const experienceData: Experience[] = [
   {
-    duration: "Feb, 2022 -> Present",
-    jobTitle: "Junior Frontend Developer",
+    duration: "Feb, 2022 -> Nov, 2026",
+    jobTitle: "Frontend Developer",
     location: "Toronto, ON",
     company: "Springdel",
     description:
-      "Springdel provides mobile devices management solution for users to manage their mobile devices. I am currently working as a frontend developer, creating UI based on mockups using ReactJS, ReduxJS, JavaScript, and TypeScript. I am open to full-time and freelance opportunities.",
+      "Springdel provides mobile devices management solution for users to manage their mobile devices. I worked as a frontend developer, creating UI based on mockups using ReactJS, ReduxJS, JavaScript, and TypeScript. I am open to full-time and freelance opportunities.",
     icon: React.createElement(MdWork),
     mainSkills: ["ReactJS", "ReduxJS", "JavaScript", "TypeScript"],
   },
@@ -79,11 +79,19 @@ export const projectData: Project[] = [
   {
     title: "Flashcard",
     description:
-      "This is a flashcard-based vocabulary learning application developed using React, TypeScript, Zustand, Shadcn, and Tailwind CSS. Implemented customizable study sessions, deck management, progress tracking, and optimized state management patterns to improve performance and user experience.",
-    skills: ["ReactJS", "Zustand", "TailwindCSS", "Shadcn"],
-    image: Flashcard,
+      "A full-stack Japanese vocabulary learning platform with secure account and Google authentication, custom deck and flashcard management, guided study sessions, and persistent progress analytics. Built with a React and TypeScript frontend, a NestJS REST API, and PostgreSQL through Prisma.",
+    skills: [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "TanStack Query",
+      "Tailwind CSS",
+    ],
+    image: KotobaDeck,
     remoteRepoUrl: "https://github.com/BokaiWang/flashcard",
-    liveDemoUrl: "https://flashcard-kohl-ten.vercel.app/home",
+    liveDemoUrl: "https://flashcard-frontend-eight.vercel.app/home",
   },
   {
     title: "Proshop",
