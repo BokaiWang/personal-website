@@ -55,16 +55,20 @@ const Home = () => {
             <a
               href="https://github.com/BokaiWang"
               target="_blank"
-              className="transition-transform hover:scale-110"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="grid h-11 w-11 place-items-center rounded-md transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 motion-reduce:transition-none"
             >
-              <FaSquareGithub className="w-7 h-7" />
+              <FaSquareGithub aria-hidden="true" className="w-7 h-7" />
             </a>
             <a
               href="https://www.linkedin.com/in/bo-kai-wang-132257142/"
               target="_blank"
-              className="transition-transform hover:scale-110"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="grid h-11 w-11 place-items-center rounded-md transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 motion-reduce:transition-none"
             >
-              <FaLinkedin className="w-7 h-7" />
+              <FaLinkedin aria-hidden="true" className="w-7 h-7" />
             </a>
           </div>
           <div>

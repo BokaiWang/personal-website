@@ -17,20 +17,27 @@ const Navbar = () => {
     { title: "Contact", href: "/#contact" },
   ];
   return (
-    <div className="sticky z-10 w-screen top-0 bg-brand-900 dark:bg-darkMode-900">
-      <nav className="flex justify-between p-3 text-lg text-snow-500">
-        <Link href={"/"} className="flex justify-center items-center">
+    <div className="sticky top-0 z-10 w-full bg-brand-900 dark:bg-darkMode-900">
+      <nav
+        aria-label="Main"
+        className="flex justify-between px-3 py-1 text-lg text-snow-500"
+      >
+        <Link
+          href="/"
+          aria-label="Home"
+          className="flex min-h-[44px] items-center justify-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
           <Image src={Logo} alt="" width={100} />
         </Link>
-        <ul className="flex gap-5 items-center">
+        <div className="flex items-center gap-3">
           <ThemeToggle />
           <HamburgerMenu navLinks={navLinks} />
-          <div className="hidden sm:flex sm:gap-5 sm:items-center">
+          <ul role="list" className="hidden items-center gap-2 md:flex lg:gap-5">
             {navLinks.map((link) => (
               <li key={link.title}>
                 <Link
                   className={classNames({
-                    "rounded-2xl py-1 px-4 transition-colors hover:bg-brand-800 focus:bg-brand-800 dark:hover:bg-darkMode-600 dark:focus:bg-darkMode-600":
+                    "flex min-h-[44px] items-center rounded-2xl px-4 transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 dark:hover:bg-darkMode-600":
                       true,
                     "bg-brand-800 dark:bg-darkMode-600":
                       activeSection === link.title,
@@ -42,8 +49,8 @@ const Navbar = () => {
                 </Link>
               </li>
             ))}
-          </div>
-        </ul>
+          </ul>
+        </div>
       </nav>
     </div>
   );

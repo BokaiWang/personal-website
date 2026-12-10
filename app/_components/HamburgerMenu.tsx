@@ -1,10 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { IoMenuSharp } from "react-icons/io5";
 import { IoMdCloseCircleOutline } from "react-icons/io";
 import Link from "next/link";
-import classNames from "classnames";
-import { usePathname } from "next/navigation";
 
 interface Props {
   navLinks: { title: string; href: string }[];
@@ -12,44 +10,80 @@ interface Props {
 
 const HamburgerMenu = ({ navLinks }: Props) => {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  return (
-    <div className="sm:hidden flex items-center">
-      {open && (
-        <div
-          className="fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-60"
-          onClick={() => setOpen(false)}
-        />
-      )}
-      <div
-        className={`${
-          open ? "ease-linear duration-300 -translate-x-44" : ""
-        } absolute z-10 top-3 -right-40 dark:bg-stone-700 bg-brand-900 flex items-start rounded-lg border border-brand-100 p-2 text-snow-500`}
-      >
-        <div>
-          {navLinks.map((link) => (
-            <li key={link.title}>
-              <Link
-                className={classNames({
-                  "duration-300": true,
-                  "hover:text-orange-700": true,
-                  "text-orange-700": pathname === link.href,
-                })}
-                href={link.href}
-              >
-                {link.title}
-              </Link>
-            </li>
-          ))}
-        </div>
-        <button onClick={() => setOpen(false)}>
-          <IoMdCloseCircleOutline />
-        </button>
-      </div>
+  const menuId = useId();
+  const navigationRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-      <button onClick={() => setOpen(true)}>
-        <IoMenuSharp />
+  useEffect(() => {
+    if (!open) return;
+
+    const dismissOnOutsidePress = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !navigationRef.current?.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", dismissOnOutsidePress);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOnOutsidePress);
+    };
+  }, [open]);
+
+  const closeMenu = () => {
+    setOpen(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  };
+
+  return (
+    <div
+      ref={navigationRef}
+      className="relative flex items-center md:hidden"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.preventDefault();
+          closeMenu();
+        }
+      }}
+    >
+      <button
+        ref={toggleRef}
+        type="button"
+        aria-label="Navigation menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        className="grid h-11 w-11 place-items-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        onClick={() => setOpen((wasOpen) => !wasOpen)}
+      >
+        {open ? (
+          <IoMdCloseCircleOutline aria-hidden="true" className="h-6 w-6" />
+        ) : (
+          <IoMenuSharp aria-hidden="true" className="h-6 w-6" />
+        )}
       </button>
+      <ul
+        id={menuId}
+        hidden={!open}
+        role="list"
+        className="absolute right-0 top-full z-10 mt-1 min-w-[11rem] rounded-lg border border-brand-100 bg-brand-900 p-2 text-snow-500 shadow-md dark:bg-darkMode-700"
+      >
+        {navLinks.map((link) => (
+          <li key={link.title}>
+            <Link
+              className="flex min-h-[44px] items-center rounded-md px-3 hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 dark:hover:bg-darkMode-600"
+              href={link.href}
+              onClick={closeMenu}
+            >
+              {link.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };
