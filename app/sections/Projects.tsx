@@ -1,17 +1,18 @@
-import React, { Fragment } from "react";
+import React from "react";
 import SectionHeader from "../_components/SectionHeader";
 import Project from "../_components/Project";
 import { projectData } from "../data";
 
 const Projects = () => {
   return (
-    <section id="projects" className="scroll-m-20 mx-auto w-full sm:w-3/5">
+    <section
+      id="projects"
+      className="mx-auto w-full max-w-[1080px] scroll-m-20 px-4 sm:px-6"
+    >
       <SectionHeader>Projects</SectionHeader>
-      <div>
-        {projectData.map((project, index) => (
-          <Fragment key={index}>
-            <Project {...project} />
-          </Fragment>
+      <div className="grid grid-cols-1 gap-6 min-[800px]:grid-cols-2">
+        {projectData.map((project) => (
+          <Project key={project.title} {...project} />
         ))}
       </div>
     </section>

@@ -77,20 +77,32 @@ export const experienceData: Experience[] = [
   },
 ];
 
-interface Project {
+export interface ProjectData {
   title: string;
   description: string;
   skills: string[];
   image: StaticImageData;
   remoteRepoUrl: string;
   liveDemoUrl: string;
+  caseStudy?: {
+    id: string;
+    implementation: string;
+    previewAlt: string;
+  };
 }
 
-export const projectData: Project[] = [
+export const projectData: ProjectData[] = [
   {
-    title: "Flashcard",
+    title: "Kotoba Deck",
     description:
-      "A full-stack Japanese vocabulary learning platform with secure account and Google authentication, custom deck and flashcard management, guided study sessions, and persistent progress analytics. Built with a React and TypeScript frontend, a NestJS REST API, and PostgreSQL through Prisma.",
+      "A Japanese vocabulary app where learners create custom decks, tailor their study sessions, and focus on words they still need to review.",
+    caseStudy: {
+      id: "flashcard",
+      implementation:
+        "I built the React and TypeScript study interface and the NestJS API that serves flashcards and records results. I used Prisma to design a PostgreSQL schema for decks, cards, and each learner's progress. Study sessions can shuffle cards and filter them by how well the learner knows each word.",
+      previewAlt:
+        "A Japanese vocabulary study session showing one flashcard, session progress, and buttons to rate the word Unknown, Familiar, or Mastered.",
+    },
     skills: [
       "React",
       "TypeScript",
@@ -98,34 +110,36 @@ export const projectData: Project[] = [
       "PostgreSQL",
       "Prisma",
       "TanStack Query",
+      "Zustand",
       "Tailwind CSS",
+      "shadcn/ui",
     ],
     image: KotobaDeck,
     remoteRepoUrl: "https://github.com/BokaiWang/flashcard",
     liveDemoUrl: "https://flashcard-frontend-eight.vercel.app/home",
   },
-  {
-    title: "Proshop",
-    description:
-      "This a full-stack project that is based on a Udemy course. It has features like pagination, searching and so on. I will be adding new features over time.",
-    skills: [
-      "ReactJS",
-      "ReduxJS",
-      "Redux-toolkit",
-      "Express.js",
-      "MongoDb",
-      "react-bootstrap",
-      "Restful API",
-      "react-hook-form",
-    ],
-    image: Proshop,
-    remoteRepoUrl: "https://github.com/BokaiWang/proshop-v2",
-    liveDemoUrl: "https://proshop-v2-9v6v.onrender.com",
-  },
+  // {
+  //   title: "Proshop",
+  //   description:
+  //     "This a full-stack project that is based on a Udemy course. It has features like pagination, searching and so on. I will be adding new features over time.",
+  //   skills: [
+  //     "ReactJS",
+  //     "ReduxJS",
+  //     "Redux-toolkit",
+  //     "Express.js",
+  //     "MongoDb",
+  //     "react-bootstrap",
+  //     "Restful API",
+  //     "react-hook-form",
+  //   ],
+  //   image: Proshop,
+  //   remoteRepoUrl: "https://github.com/BokaiWang/proshop-v2",
+  //   liveDemoUrl: "https://proshop-v2-9v6v.onrender.com",
+  // },
   {
     title: "Issue Tracker",
     description:
-      "This is a full-stack project where users can log in with their google accounts and keep track of issues and they can visualize the statuses of the issues through a bar graph.",
+      "Assign bugs and tasks, filter them by status, and see what’s open, in progress, or closed on the dashboard.",
     skills: ["NextJS", "Prisma", "Tailwind", "RadixUI", "recharts"],
     image: IssueTracker,
     remoteRepoUrl: "https://github.com/BokaiWang/issue-tracker",
@@ -134,11 +148,11 @@ export const projectData: Project[] = [
   {
     title: "Game Hub",
     description:
-      "The project allows people to search for games. It has features like filtering, sorting, pagination and switching between light/dark mode.",
+      "Find your next game by searching the catalog, filtering by genre or platform, and sorting the results. More games load as you scroll.",
     skills: [
       "ReactJS",
       "Zustand",
-      "react-query",
+      "TanStack Query",
       "react-router",
       "chakra-ui",
       "Restful API",
