@@ -6,6 +6,8 @@ import { ContactFormSchema } from "./validationSchema";
 type FormData = z.infer<typeof ContactFormSchema>;
 
 export const sendEmail: SubmitHandler<FormData> = async (data) => {
-  const response = await axios.post("/api/send", data);
-  return;
+  const response = await axios.post<{ ok: boolean }>("/api/send", data);
+  if (response.data?.ok !== true) {
+    throw new Error("The email request was not accepted.");
+  }
 };

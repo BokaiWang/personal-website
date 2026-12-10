@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import SectionHeader from "../_components/SectionHeader";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -13,21 +13,43 @@ const fieldClassName =
   "w-full rounded-lg border border-brand-700 bg-brand-300 px-3 py-2 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-darkMode-100 dark:bg-darkMode-700";
 
 const Contact = () => {
+  const [showConfirmation, setShowConfirmation] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting, isSubmitSuccessful },
     reset,
+    setError,
   } = useForm<FormData>({
     resolver: zodResolver(ContactFormSchema),
     defaultValues: { email: "", message: "" },
   });
 
+  const submitContact = handleSubmit(
+    async (data) => {
+      setShowConfirmation(false);
+
+      try {
+        await sendEmail(data);
+      } catch {
+        setError("root.send", {
+          type: "server",
+          message:
+            "Your message couldn't be sent. Try again or use the email link above.",
+        });
+      }
+    },
+    () => setShowConfirmation(false),
+  );
+
   useEffect(() => {
     if (isSubmitSuccessful) {
       reset();
+      setShowConfirmation(true);
     }
   }, [isSubmitSuccessful, reset]);
+
+  const sendError = errors.root?.send?.message;
 
   return (
     <section
@@ -46,7 +68,7 @@ const Contact = () => {
         or through this form.
       </p>
       <form
-        onSubmit={handleSubmit(sendEmail)}
+        onSubmit={submitContact}
         noValidate
         className="flex flex-col gap-5 rounded-lg bg-brand-200 p-4 dark:bg-darkMode-600 sm:p-8"
       >
@@ -83,7 +105,9 @@ const Contact = () => {
             rows={6}
             required
             aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? "contact-message-error" : undefined}
+            aria-describedby={
+              errors.message ? "contact-message-error" : undefined
+            }
             className={`${fieldClassName} block resize-y`}
           />
           {errors.message && (
@@ -107,11 +131,25 @@ const Contact = () => {
             type="button"
             disabled={isSubmitting}
             className="min-h-[44px] rounded-full border-2 border-brand-500 bg-brand-100 px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 dark:border-brand-800 dark:bg-darkMode-600 dark:hover:bg-darkMode-400"
-            onClick={() => reset()}
+            onClick={() => {
+              reset();
+              setShowConfirmation(false);
+            }}
           >
             Clear
           </button>
         </div>
+        <p
+          role="alert"
+          className={
+            sendError ? "text-sm text-rose-800 dark:text-rose-300" : "sr-only"
+          }
+        >
+          {sendError}
+        </p>
+        <p role="status" className={showConfirmation ? "text-sm" : "sr-only"}>
+          {showConfirmation ? "Message sent. Thanks for reaching out." : ""}
+        </p>
       </form>
     </section>
   );
