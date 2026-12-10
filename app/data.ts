@@ -19,7 +19,7 @@ interface Experience {
 }
 export const experienceData: Experience[] = [
   {
-    duration: "Feb, 2022 -> Nov, 2026",
+    duration: "Feb 2022 – Nov 2026",
     jobTitle: "Frontend Developer",
     location: "Toronto, ON",
     company: "Springdel",
@@ -32,7 +32,7 @@ export const experienceData: Experience[] = [
     mainSkills: ["React", "TypeScript", "Redux", "JavaScript"],
   },
   {
-    duration: "Sept, 2021 -> Feb, 2022",
+    duration: "Sep 2021 – Feb 2022",
     jobTitle: "Web Developer",
     location: "Mississauga, ON",
     company: "Liohan",
@@ -45,7 +45,7 @@ export const experienceData: Experience[] = [
     mainSkills: ["Bubble.io"],
   },
   {
-    duration: "May, 2021 -> Aug, 2021",
+    duration: "May 2021 – Aug 2021",
     jobTitle: "Developer Intern",
     location: "Toronto, ON",
     company: "Tenatch",
@@ -58,7 +58,7 @@ export const experienceData: Experience[] = [
     mainSkills: ["Java", "Swing"],
   },
   {
-    duration: "Sept, 2020 -> Dec, 2021",
+    duration: "Sep 2020 – Dec 2021",
     jobTitle: "Mobile Application Development",
     location: "Toronto, ON",
     company: "Cambrian at Hanson College",
@@ -67,7 +67,7 @@ export const experienceData: Experience[] = [
     icon: React.createElement(RiGraduationCapFill),
   },
   {
-    duration: "Jul, 2013 -> Jan, 2016",
+    duration: "Jul 2013 – Jan 2016",
     jobTitle: "M.S. in Biochemistry",
     location: "Taipei, Taiwan",
     company: "National Taiwan University",
@@ -140,7 +140,7 @@ export const projectData: ProjectData[] = [
     title: "Issue Tracker",
     description:
       "Assign bugs and tasks, filter them by status, and see what’s open, in progress, or closed on the dashboard.",
-    skills: ["NextJS", "Prisma", "Tailwind", "RadixUI", "recharts"],
+    skills: ["Next.js", "Prisma", "Tailwind CSS", "Radix UI", "Recharts"],
     image: IssueTracker,
     remoteRepoUrl: "https://github.com/BokaiWang/issue-tracker",
     liveDemoUrl: "https://bk-wang-issue-tracker.vercel.app/",
@@ -150,12 +150,12 @@ export const projectData: ProjectData[] = [
     description:
       "Find your next game by searching the catalog, filtering by genre or platform, and sorting the results. More games load as you scroll.",
     skills: [
-      "ReactJS",
+      "React",
       "Zustand",
       "TanStack Query",
-      "react-router",
-      "chakra-ui",
-      "Restful API",
+      "React Router",
+      "Chakra UI",
+      "REST API",
     ],
     image: GameHub,
     remoteRepoUrl: "https://github.com/BokaiWang/game-hub",
