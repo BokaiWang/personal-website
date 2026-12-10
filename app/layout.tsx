@@ -4,10 +4,27 @@ import "./globals.css";
 import Footer from "./_components/Footer";
 
 const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik" });
+const title = "Kai Wang | Full-Stack Developer";
+const description =
+  "Kai Wang is a full-stack developer with over four years of React and TypeScript experience. Explore Kotoba Deck, a Japanese vocabulary app, and other projects.";
 
 export const metadata: Metadata = {
-  title: "Kai | Personal Portfolio",
-  description: "Kai is a frontend developer with some backend experience",
+  metadataBase: new URL("https://www.bokaiwang.com"),
+  title,
+  description,
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    url: "./",
+    siteName: "Kai Wang",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({
